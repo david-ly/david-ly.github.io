@@ -22,6 +22,10 @@ jobs:
           path: .
           node-version: 22
           package-manager: npm
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test built site
+        run: npm run test:e2e:built
 
   deploy:
     needs: build

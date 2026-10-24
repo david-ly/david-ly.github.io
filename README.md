@@ -9,6 +9,12 @@ Adapted from [@manuelernestog](https://twitter.com/manuelernestog)'s [Astrofy](h
 - [React](https://react.dev)
 - [Tailwind CSS](https://tailwindcss.com/)
 
+## Testing
+
+Run `npm test` to lint, build the static site, and run browser integration tests against the built output. Install the Playwright browser once with `npx playwright install chromium`.
+
+`npm run test:e2e:built` runs the browser tests without rebuilding, for use after a separate build step.
+
 <!-- ## Project Structure
 
 ``` php
