@@ -11,28 +11,46 @@
     "astro": "astro",
     "lint": "eslint",
     "lint:fix": "eslint --fix",
-    "pretest": "npm run lint"
+    "pretest": "npm run lint",
+    "test": "npm run test:e2e",
+    "test:e2e": "npm run build && playwright test",
+    "test:e2e:built": "playwright test"
   },
   "dependencies": {
-    "@astrojs/react": "^4.4.2",
-    "astro": "^7.2.2",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.6"
+    "@astrojs/react": "^7.1.11",
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@astrojs/mdx": "^7.0.5",
-    "@astrojs/rss": "^4.0.18",
-    "@astrojs/sitemap": "^3.7.1",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
     "@eslint/js": "^10.0.1",
-    "@tailwindcss/typography": "^0.5.19",
-    "@tailwindcss/vite": "^4.2.2",
-    "daisyui": "^5.5.14",
-    "eslint": "^10.8.1",
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "eslint": "^10.17.0",
     "eslint-plugin-astro": "^1.7.0",
-    "globals": "^17.6.0",
-    "prettier": "^3.8.1",
-    "prettier-plugin-tailwindcss": "^0.8.0",
-    "tailwindcss": "^4.2.2",
-    "typescript-eslint": "^8.59.2"
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "astro": {
+      "svgo": {
+        "css-select": "7.0.0",
+        "css-what": "8.1.0"
+      }
+    },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
+    }
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "esbuild@0.25.12": true
   }
 }
