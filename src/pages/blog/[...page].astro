@@ -38,7 +38,7 @@ const {page}: { page: Page } = Astro.props
             title={post.data.title}
             img={post.data.hero_img}
             desc={post.data.description}
-            url={'/blog/' + post.slug}
+            url={'/blog/' + post.id.replace(/\.(md|mdx)$/, '')}
             target="_self"
           />
           <div class="divider my-0" />

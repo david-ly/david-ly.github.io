@@ -1,0 +1,113 @@
+---
+import '../styles/global.css'
+import '../styles/portfolio.css'
+import BaseHead from '../components/BaseHead.astro'
+import {EMAIL, GHPROFILE, LINKEDIN, TITLE} from '../config'
+
+const {title = TITLE} = Astro.props
+---
+
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <BaseHead
+      title={title}
+      description="David Ly is a software technician with experience across IT, software engineering, and electromechanical troubleshooting."
+    />
+    <meta name="theme-color" content="#0b1c22" />
+  </head>
+  <body class="portfolio-body">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="portfolio-shell">
+      <header class="site-header">
+        <a class="site-brand" href="/" aria-label="David Ly, home">
+          <span class="brand-mark" aria-hidden="true">DL</span>
+          <span>David Ly</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#work">Selected work</a>
+          <a href="#background">Background</a>
+          <a href="/resume.pdf" target="_blank" rel="noreferrer">Resume PDF</a>
+        </nav>
+        <a class="header-contact" href={`mailto:${EMAIL}`}>
+          Contact <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <main id="main">
+        <slot />
+      </main>
+
+      <footer class="site-footer">
+        <span>David Ly <span aria-hidden="true">/</span> Technical portfolio</span>
+        <nav aria-label="Social links">
+          <a href={GHPROFILE} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={`mailto:${EMAIL}`}>Email</a>
+        </nav>
+      </footer>
+    </div>
+
+    <script>
+      const form = document.querySelector('[data-terminal-form]')
+      const input = document.querySelector('[data-terminal-input]')
+      const output = document.querySelector('[data-terminal-output]')
+      const details = document.querySelector('[data-terminal-details]')
+
+      const responses = {
+        help: 'Commands: about, work, background, resume, contact, clear'
+        , about: 'David Ly — a software technician with a UC Berkeley background and experience in IT, software engineering, and electromechanical troubleshooting.'
+        , work: 'Selected work: Monitor Calibration Tool, Windows Cursor Scheme .inf Template, and ANSI-rendered CV. Browse the Selected work section for details.'
+        , background: 'UC Berkeley graduate with experience across IT, software engineering, and electromechanical troubleshooting. Read the full background at /cv.'
+        , resume: 'Resume PDF: /resume.pdf'
+        , contact: 'Email David Ly at david.ly@berkeley.edu.'
+      }
+
+      const addEntry = (command, message, isError = false) => {
+        const entry = document.createElement('div')
+        entry.className = 'terminal-entry'
+
+        const prompt = document.createElement('p')
+        prompt.className = 'terminal-prompt'
+        prompt.textContent = `visitor@davidmacly.dev:~$ ${command}`
+
+        const response = document.createElement('p')
+        response.className = isError ? 'terminal-response terminal-error' : 'terminal-response'
+        response.textContent = message
+
+        entry.append(prompt, response)
+        output.append(entry)
+      }
+
+      if (form && input && output && details) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault()
+          const command = input.value.trim().toLowerCase()
+          if (!command) return
+
+          if (command === 'clear') {
+            output.replaceChildren()
+          } else if (Object.hasOwn(responses, command)) {
+            addEntry(command, responses[command])
+          } else {
+            addEntry(command, `Command not found: ${command}. Type "help" to see available commands.`, true)
+          }
+
+          input.value = ''
+        })
+
+        details.addEventListener('toggle', () => {
+          if (details.open) input.focus()
+        })
+
+        document.querySelectorAll('[data-terminal-command]').forEach((button) => {
+          button.addEventListener('click', () => {
+            input.value = button.dataset.terminalCommand
+            form.requestSubmit()
+            input.focus()
+          })
+        })
+      }
+    </script>
+  </body>
+</html>
